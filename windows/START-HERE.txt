@@ -1,0 +1,98 @@
+LIVE ENGLISH CAPTIONS FOR OBS ON WINDOWS
+======================================
+
+Bring the ZIP, a funded OpenAI API project key with gpt-realtime-translate
+access, and permission to install an audio driver if the venue needs one.
+The bridge includes its own 64-bit Intel/AMD Windows Python runtime. There
+is no pip, Python installation, or browser setup. Live mode needs internet.
+Check Audio mode runs offline.
+
+1. UNPACK AND ROUTE THE SPEAKER
+
+Extract ALL files to a writable local folder, e.g. Documents\OBS-Captions.
+Keep them together. Open the extracted folder, not the ZIP.
+
+If the speaker is on a dedicated Windows recording device (a USB mic or
+mixer feed), you can select that device in both OBS and the bridge. Use
+shared mode. This captures the input before OBS filters or fader changes.
+
+For an OBS Media Source, processed mic, or other source inside OBS:
+  a. Install VB-CABLE from https://vb-audio.com/Cable/ if needed. Extract
+     the vendor ZIP, run its setup as administrator and reboot. Schedule
+     this before the event. The driver is separate from this package.
+  b. In OBS Settings > Audio > Advanced, set Monitoring Device to
+     CABLE Input (VB-Audio Virtual Cable). Apply. This changes the global
+     headphone monitoring destination; note the old setting for restoration.
+  c. In the mixer, open Advanced Audio Properties. Set the chosen speaker
+     source to Monitor and Output. Leave other sources on Monitor Off.
+     Keep the speaker assigned to the stream/recording track as usual.
+  d. In the bridge, select CABLE Output (VB-Audio Virtual Cable).
+     OBS sends to the playback endpoint named Input. The bridge reads the
+     recording endpoint named Output. Keep Windows default playback on the
+     usual speakers/headphones. Adding the cable return to the OBS mix can
+     double the sound.
+
+2. ADD THE CAPTIONS BESIDE THE CAMERA
+
+In the intended OBS scene choose Sources > + > Text (GDI+). Name it
+English captions. Enable Read from file and browse to captions.txt in
+this extracted folder. Put this source above the speaker camera in the
+Sources list. For a side panel, resize the camera to leave space and put
+the text there. For a lower third, position it near the bottom edge.
+Start with white text and a dark background or outline. The bridge keeps
+up to two lines of 44 characters. Set the font size to fit the longest
+line in your layout. The source stays blank until it receives text.
+
+3. REHEARSE OFFLINE
+
+Add arabic-sample.mp3 as an OBS Media Source and set it to Monitor and
+Output for this check. Double-click CHECK-AUDIO.cmd, choose CABLE Output
+(WASAPI), then restart playback of the sample in OBS. Look for a changing
+input level in the console and "Audio OK" in the scene. This checks input
+routing, file updates and overlay placement without an API key. Captions
+clear about six seconds after activity stops. Stop with Ctrl+C before
+opening live mode. Use one instance of the bridge per extracted folder.
+
+4. REHEARSE LIVE, THEN SWITCH TO THE SPEAKER
+
+Double-click START-LIVE.cmd. Select the same input and enter your OpenAI
+API key at the hidden prompt (or set OPENAI_API_KEY before launch). Wait
+for "Connected" before playing the sample. Speech goes to OpenAI and
+English caption text appears in OBS. Input language is automatic. The
+bridge does not play translated audio. The session uses the API while
+running; Ctrl+C stops capture and closes the session.
+
+Reference meaning: The train arrives at the station at 3:30 in the
+afternoon. Compare the time and meaning; wording can vary. The console
+reports the approximate delay from the first audible input block to the
+first English text. A short OBS recording shows the delay viewers see,
+including OBS text refresh. Check that the original voice is heard once.
+
+Turn monitoring off on the sample and enable Monitor and Output on the
+speaker. Check a short recording of the actual speaker before broadcasting.
+Leave the bridge console open during the event. Captions clear after six
+seconds without new text. Stop with Ctrl+C at the end.
+
+QUICK FIXES
+
+No input or silence: Check the speaker's OBS meter and the Windows
+recording meter for CABLE Output. Review the Input/Output pairing above.
+For a mic, enable Windows microphone access for desktop apps. If WASAPI
+cannot open the device, try its MME entry and close exclusive-mode users.
+
+Input level moves but OBS stays blank: Run the offline check, open
+captions.txt during playback, and confirm OBS points to the same copy.
+If the console reports a file error, use a writable, local extracted
+folder. If a force-close left stale captions, restart the offline check.
+
+Offline check works but live fails: Confirm the PC can reach api.openai.com
+on port 443 with secure WebSockets, and that the API project has credits
+and model access. On a disconnect or expired session, restart START-LIVE.
+Speech during the interruption is lost. Text may be sparse when the incoming
+speech is already English.
+
+Vendor references:
+https://obsproject.com/kb/text-sources
+https://obsproject.com/kb/audio-mixer-guide
+https://vb-audio.com/Cable/
+https://developers.openai.com/api/docs/guides/realtime-translation
