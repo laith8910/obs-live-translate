@@ -1,4 +1,12 @@
-# Live English captions from a Chrome tab
+# OBS Live Translate
+
+Live English captions for an OBS audio source or Chrome tab using OpenAI’s `gpt-realtime-translate`. The input language is detected automatically.
+
+## Windows OBS kit
+
+Download and extract the [Windows x64 kit](./OBS-English-Captions-Windows-x64.zip), then follow the [setup and rehearsal instructions](./windows/START-HERE.txt). The kit includes the caption bridge, its runtime, and an Arabic sample clip.
+
+## Chrome tab captions
 
 With Node 22+ and an OpenAI API key available as `OPENAI_API_KEY`, run `node server.mjs` and open http://127.0.0.1:8765 in Chrome or Chromium.
 
